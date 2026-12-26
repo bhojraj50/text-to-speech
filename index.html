@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Text to speech reader</title>
+<meta name="claude:search" content="A text to speech app that reads typed or pasted text aloud with the voices on your device. Pick a voice, set speed, pitch and volume, and follow the highlighted word as it is spoken. Bright yellow page with a large loudspeaker whose cone is the play button. Also known as a TTS reader or read-aloud tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Text to speech</h1>
+  <p>Type or paste anything, then press play to hear it.</p>
+</header>
+
+<main>
+  <section class="sheet" aria-label="Your text">
+    <div class="tools">
+      <label for="sample" class="sr">Load a sample</label>
+      <select id="sample">
+        <option value="">Load a sample</option>
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+      </select>
+      <button id="open" type="button">Open .txt file</button>
+      <input id="file" type="file" accept=".txt,.md,text/plain" hidden>
+      <button id="clear" type="button">Clear</button>
+      <button id="edit" type="button" hidden>Edit text</button>
+    </div>
+    <label for="text" class="sr">Text to read aloud</label>
+    <textarea id="text" placeholder="Type or paste your text here" spellcheck="true"></textarea>
+    <div id="reader" tabindex="0" role="region" aria-label="Text being read. Select a sentence to jump to it." hidden></div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="box" aria-label="Playback">
+    <div class="cone" id="cone">
+      <button id="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path id="icon" d="M15 8v32l26-16z"/></svg>
+      </button>
+    </div>
+    <div class="seek">
+      <label for="pos" class="sr">Position in text</label>
+      <input id="pos" type="range" min="0" max="100" value="0">
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">Previous</button>
+      <button id="stop" type="button">Stop</button>
+      <button id="next" type="button">Next</button>
+    </div>
+    <p id="status" role="status">Ready</p>
+
+    <div class="field">
+      <label for="lang">Language</label>
+      <select id="lang"></select>
+    </div>
+    <div class="field">
+      <label for="voice">Voice</label>
+      <select id="voice"></select>
+    </div>
+    <div class="field"><label for="rate">Speed</label><input id="rate" type="range" min="0.5" max="2" step="0.1" value="1"><output id="rateOut" for="rate"></output></div>
+    <div class="field"><label for="pitch">Pitch</label><input id="pitch" type="range" min="0" max="2" step="0.1" value="1"><output id="pitchOut" for="pitch"></output></div>
+    <div class="field"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step="0.05" value="1"><output id="volumeOut" for="volume"></output></div>
+    <button id="reset" type="button">Reset sound</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
